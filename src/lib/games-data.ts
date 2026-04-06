@@ -1,0 +1,677 @@
+export type GameCategory = "card" | "board" | "dice" | "strategy" | "casino" | "tile";
+export type AgeRange = "kids" | "family" | "adult" | "all";
+export type Difficulty = "beginner" | "intermediate" | "advanced";
+
+export interface Game {
+  id: string;
+  name: string;
+  category: GameCategory;
+  ageRange: AgeRange;
+  difficulty: Difficulty;
+  players: { min: number; max: number };
+  duration: string;
+  description: string;
+  image: string;
+  emoji: string;
+  rules: string[];
+  strategies: string[];
+  tips: string[];
+  tags: string[];
+  funFacts: string[];
+}
+
+export const games: Game[] = [
+  {
+    id: "chess",
+    name: "Chess",
+    category: "board",
+    ageRange: "all",
+    difficulty: "advanced",
+    players: { min: 2, max: 2 },
+    duration: "30-90 min",
+    description:
+      "Chess is a two-player strategy board game played on an 8×8 grid. Each player commands 16 pieces with unique movement rules, aiming to checkmate the opponent's king. It is one of the world's most popular games, with a history spanning over 1,500 years.",
+    image: "/games/chess.jpg",
+    emoji: "♟️",
+    rules: [
+      "White moves first; players alternate turns moving one piece per turn.",
+      "Each piece type moves differently: pawns forward, rooks in straight lines, bishops diagonally, knights in an L-shape, queens in any direction, kings one square at a time.",
+      "A king in direct attack is 'in check' and must be relieved immediately.",
+      "Checkmate — a king under attack with no legal escape — ends the game.",
+      "Special moves include castling, en passant, and pawn promotion.",
+      "The game is drawn by stalemate, insufficient material, threefold repetition, or the 50-move rule.",
+    ],
+    strategies: [
+      "Control the center with pawns and pieces early in the game.",
+      "Develop all pieces before launching attacks — avoid moving the same piece twice in the opening.",
+      "Keep your king safe; castle early to tuck it behind a pawn shield.",
+      "Coordinate rooks by connecting them on open files.",
+      "Think several moves ahead and always consider your opponent's responses.",
+    ],
+    tips: [
+      "Learn basic checkmates (back-rank, two-rook) before diving into complex openings.",
+      "Study a few solid openings like the Italian Game or the Sicilian Defense.",
+      "Use free tools like Lichess or Chess.com to analyze your games afterward.",
+      "Tactics puzzles are the fastest way to improve — do at least 10 a day.",
+    ],
+    tags: ["strategy", "two-player", "classic", "competitive"],
+    funFacts: [
+      "The number of possible chess games exceeds the number of atoms in the observable universe.",
+      "The word 'checkmate' comes from the Persian phrase 'shāh māt', meaning 'the king is dead'.",
+      "The longest chess game theoretically possible is 5,949 moves.",
+    ],
+  },
+  {
+    id: "checkers",
+    name: "Checkers / Draughts",
+    category: "board",
+    ageRange: "family",
+    difficulty: "beginner",
+    players: { min: 2, max: 2 },
+    duration: "15-30 min",
+    description:
+      "Checkers is a classic two-player board game played on a 64-square board where each player moves disc-shaped pieces diagonally. Capturing opponent pieces by jumping over them is mandatory. The goal is to capture or block all of the opponent's pieces.",
+    image: "/games/checkers.jpg",
+    emoji: "🔴",
+    rules: [
+      "Each player starts with 12 pieces on the dark squares of their three nearest rows.",
+      "Pieces move diagonally forward one square at a time.",
+      "Capture an opponent's piece by jumping over it to the empty square beyond — capturing is mandatory.",
+      "Multiple jumps in a single turn are allowed and must be completed when possible.",
+      "A piece reaching the opponent's back row becomes a 'king' and can move and capture in any diagonal direction.",
+      "The player who captures or blocks all opponent pieces wins.",
+    ],
+    strategies: [
+      "Advance pieces in groups rather than sending single pieces forward unsupported.",
+      "Control the center of the board for greater mobility.",
+      "Trade pieces only when it benefits your position or piece count.",
+      "Try to king your pieces as fast as possible without sacrificing too many.",
+      "Force your opponent into positions where they must make unfavorable trades.",
+    ],
+    tips: [
+      "Keep your back row intact as long as possible to deny the opponent easy kings.",
+      "Look two jumps ahead before making a capture.",
+      "Practice on free online platforms to develop pattern recognition.",
+      "Avoid leaving lone pieces in the center where they can be trapped.",
+    ],
+    tags: ["strategy", "two-player", "classic", "family-friendly"],
+    funFacts: [
+      "Checkers was solved in 2007 by Canadian researcher Jonathan Schaeffer — perfect play always results in a draw.",
+      "The game dates back to ancient Egypt, around 1400 BCE.",
+      "There are 500 billion possible positions in checkers, far fewer than chess.",
+    ],
+  },
+  {
+    id: "backgammon",
+    name: "Backgammon",
+    category: "board",
+    ageRange: "adult",
+    difficulty: "intermediate",
+    players: { min: 2, max: 2 },
+    duration: "20-45 min",
+    description:
+      "Backgammon is one of the oldest board games, combining strategy with dice luck. Players race 15 checkers around the board, trying to bear them all off before their opponent. Hitting and blocking opponent pieces adds rich tactical depth.",
+    image: "/games/backgammon.jpg",
+    emoji: "🎲",
+    rules: [
+      "Each player has 15 checkers and moves them around the board in opposite directions based on dice rolls.",
+      "Both dice values must be used separately; if only one can be used, the higher value must be played.",
+      "Landing on a point occupied by a single opponent checker (a 'blot') hits it, sending it to the bar.",
+      "A checker on the bar must re-enter the board from the opponent's home board before any other move.",
+      "Once all checkers are in your home board, you can start bearing off.",
+      "The first player to bear off all 15 checkers wins.",
+    ],
+    strategies: [
+      "Build a strong prime (consecutive blocked points) to trap opponent checkers.",
+      "Hit opponent blots aggressively early, but weigh the risk of leaving your own blots.",
+      "Use the doubling cube to gain a psychological and mathematical edge.",
+      "Maintain a balanced distribution to maximize flexibility with any dice roll.",
+      "In bear-off, distribute checkers evenly across your home board.",
+    ],
+    tips: [
+      "Learn the opening moves — the first few rolls have well-established best responses.",
+      "Study the doubling cube and when to accept or decline a double.",
+      "Track the pip count to know who is ahead in the race.",
+      "Use free software like Backgammon NJ to get position feedback.",
+    ],
+    tags: ["strategy", "dice", "two-player", "classic", "gambling"],
+    funFacts: [
+      "Backgammon boards have been found in ancient Persia dating back 5,000 years.",
+      "The doubling cube was introduced in the 1920s in New York to add a gambling dimension.",
+      "Top players use neural-network AI to study positions — computers are far better than humans.",
+    ],
+  },
+  {
+    id: "monopoly",
+    name: "Monopoly",
+    category: "board",
+    ageRange: "family",
+    difficulty: "beginner",
+    players: { min: 2, max: 8 },
+    duration: "60-180 min",
+    description:
+      "Monopoly is a classic property-trading board game where players buy, develop, and trade properties to bankrupt their opponents. Luck from dice and cards mixes with negotiation and economic strategy. It remains one of the best-selling board games of all time.",
+    image: "/games/monopoly.jpg",
+    emoji: "🏠",
+    rules: [
+      "Players take turns rolling two dice to move around the board.",
+      "Landing on an unowned property lets you buy it; others must pay rent if they land there.",
+      "Owning all properties in a color group lets you build houses and hotels, greatly increasing rent.",
+      "Community Chest and Chance cards trigger various effects — collecting money, paying fines, or moving.",
+      "Landing on 'Go to Jail' sends you to jail; roll doubles or pay $50 to exit.",
+      "A player who cannot pay their debts is bankrupt and eliminated; the last player standing wins.",
+    ],
+    strategies: [
+      "Buy as many properties as possible early — cash flow beats hoarding money.",
+      "The orange and red properties (St. James, Tennessee, New York, Kentucky, Indiana, Illinois) have the highest visit probability.",
+      "Build three houses per property quickly — the jump from 2 to 3 houses gives the best rent-to-cost ratio.",
+      "Trade aggressively to complete color monopolies rather than holding mixed sets.",
+      "Avoid jail late in the game when most properties are developed; use it as a safe haven early.",
+    ],
+    tips: [
+      "Don't reject trades out of hand — even a mediocre deal can break a stalemate.",
+      "Track your opponents' cash; a cash-strapped player might be forced into a great trade for you.",
+      "Mortgage low-value properties to fund building on your monopolies.",
+      "Reading the Chance and Community Chest cards before play reduces surprises.",
+    ],
+    tags: ["family-friendly", "negotiation", "classic", "economic"],
+    funFacts: [
+      "Over one billion people have played Monopoly since its release in 1935.",
+      "The game was originally designed by Elizabeth Magie in 1903 to demonstrate the pitfalls of land monopolism.",
+      "The most expensive Monopoly set ever made was valued at $2 million and featured diamonds and gold.",
+    ],
+  },
+  {
+    id: "scrabble",
+    name: "Scrabble",
+    category: "board",
+    ageRange: "family",
+    difficulty: "intermediate",
+    players: { min: 2, max: 4 },
+    duration: "45-90 min",
+    description:
+      "Scrabble is a word game in which 2–4 players score points by placing letter tiles on a 15×15 board. Words must connect and interlock like a crossword. High-value letters and premium squares reward strategic placement as much as vocabulary.",
+    image: "/games/scrabble.jpg",
+    emoji: "🔤",
+    rules: [
+      "Each player draws seven tiles from a bag and replenishes to seven after each turn.",
+      "The first word must cover the center star square and score double.",
+      "New words must connect to existing words on the board, either extending or crossing them.",
+      "Premium squares (double/triple letter/word) multiply the value of tiles placed on them.",
+      "All words formed or modified in a single turn must be valid dictionary entries.",
+      "The game ends when the tile bag is empty and one player uses all tiles, or no valid moves remain.",
+    ],
+    strategies: [
+      "Learn two-letter words — they are critical for creating parallel plays and hook opportunities.",
+      "Aim for bonus squares, especially triple-word scores, to maximize points.",
+      "Play defensively by avoiding setups that gift opponents premium squares.",
+      "Manage your rack — keep a balance of vowels and consonants, and use the blank wisely.",
+      "Know high-scoring short words that use Q, Z, X, and J without a U.",
+    ],
+    tips: [
+      "Memorize the 2-letter word list — there are about 100 valid ones in standard Scrabble.",
+      "Use a free word-study app like Zyzzyva to build vocabulary.",
+      "Keep at least 2–3 vowels on your rack for flexibility.",
+      "Don't hoard tiles hoping for a 7-letter bingo — sometimes a modest play clears your rack better.",
+    ],
+    tags: ["word-game", "family-friendly", "educational", "competitive"],
+    funFacts: [
+      "SCRABBLE was invented by architect Alfred Mosher Butts in 1938.",
+      "The highest-scoring single word ever played in a tournament was QUIXOTRY for 365 points.",
+      "About 1 in 3 American homes owns a Scrabble set.",
+    ],
+  },
+  {
+    id: "poker",
+    name: "Poker (Texas Hold'em)",
+    category: "card",
+    ageRange: "adult",
+    difficulty: "intermediate",
+    players: { min: 2, max: 10 },
+    duration: "30-120 min",
+    description:
+      "Texas Hold'em is the most popular poker variant worldwide. Players combine two private hole cards with five community cards to make the best five-card hand. Betting rounds create opportunities to bluff, extract value, and read opponents.",
+    image: "/games/poker.jpg",
+    emoji: "🃏",
+    rules: [
+      "Each player receives two private hole cards; the goal is to make the best five-card hand.",
+      "Five community cards are dealt in three stages: the flop (3 cards), turn (1 card), and river (1 card).",
+      "A betting round occurs before the flop (pre-flop), after the flop, after the turn, and after the river.",
+      "Players can check, bet, call, raise, or fold during each betting round.",
+      "The small blind and big blind post forced bets to create initial action.",
+      "The player with the best five-card hand (or the last player remaining after all others fold) wins the pot.",
+    ],
+    strategies: [
+      "Play tight and aggressive from early position; loosen up from late position.",
+      "Position is power — acting last gives you maximum information about opponents.",
+      "Bluff selectively and with credible ranges; bluff based on your story, not desperation.",
+      "Calculate pot odds and compare them to your hand's equity before calling.",
+      "Observe betting patterns and timing tells to build a read on opponents.",
+    ],
+    tips: [
+      "Start by playing fewer hands — beginners often play too loose.",
+      "Learn hand rankings cold: royal flush down to high card.",
+      "Don't limp pre-flop; either raise or fold to build good habits.",
+      "Keep a poker journal to review sessions and identify leaks.",
+    ],
+    tags: ["card-game", "gambling", "bluffing", "adult", "competitive"],
+    funFacts: [
+      "The World Series of Poker Main Event has a $10,000 buy-in and has attracted over 8,000 players per year.",
+      "The term 'poker face' comes from the expressionless look needed to hide your hand's strength.",
+      "Online poker became a global phenomenon in 2003 after Chris Moneymaker won the WSOP Main Event qualifying online.",
+    ],
+  },
+  {
+    id: "blackjack",
+    name: "Blackjack",
+    category: "card",
+    ageRange: "adult",
+    difficulty: "intermediate",
+    players: { min: 1, max: 7 },
+    duration: "5-60 min",
+    description:
+      "Blackjack is the most widely played casino card game in the world. Players aim to beat the dealer by getting a hand value as close to 21 as possible without exceeding it. Basic strategy reduces the house edge to under 0.5%.",
+    image: "/games/blackjack.jpg",
+    emoji: "🂡",
+    rules: [
+      "Number cards are worth face value; face cards are worth 10; aces are worth 1 or 11.",
+      "Each player and the dealer receive two cards; the dealer shows one card face-up.",
+      "Players choose to hit (take a card), stand, double down, split pairs, or surrender.",
+      "Busting (exceeding 21) means automatic loss regardless of the dealer's hand.",
+      "The dealer must hit on 16 or less and stand on 17 or more.",
+      "A blackjack (ace + ten-value card) pays 3:2 unless the dealer also has one.",
+    ],
+    strategies: [
+      "Memorize basic strategy — a chart of optimal decisions for every hand combination.",
+      "Never take insurance; it has a high house edge of over 7%.",
+      "Always split aces and 8s; never split 5s or 10s.",
+      "Double down on 10 or 11 when the dealer shows a weak upcard.",
+      "Stand on hard 17 or more regardless of the dealer's card.",
+    ],
+    tips: [
+      "Print or memorize the basic strategy chart before playing.",
+      "Set a budget and stick to it — the house always has the edge long-term.",
+      "Avoid side bets; they carry much higher house edges than the main game.",
+      "Practice with free online simulators until decisions become automatic.",
+    ],
+    tags: ["casino", "card-game", "adult", "gambling"],
+    funFacts: [
+      "Card counting is not illegal but casinos can ban counters from their premises.",
+      "The game originated in 18th-century France as 'Vingt-et-Un' (Twenty-One).",
+      "With perfect basic strategy, the house edge is as low as 0.28% in favorable rule sets.",
+    ],
+  },
+  {
+    id: "solitaire",
+    name: "Solitaire (Klondike)",
+    category: "card",
+    ageRange: "all",
+    difficulty: "beginner",
+    players: { min: 1, max: 1 },
+    duration: "5-20 min",
+    description:
+      "Klondike Solitaire is the quintessential single-player card game, pre-installed on countless computers. Cards are sorted onto four foundation piles by suit in ascending order. Strategy and careful ordering of tableau stacks is the key to winning.",
+    image: "/games/solitaire.jpg",
+    emoji: "🂾",
+    rules: [
+      "Deal 28 cards into seven tableau columns, with only the top card of each column face-up.",
+      "The remaining 24 cards form the stock pile; draw one or three at a time to the waste pile.",
+      "Move cards between tableau columns in descending order and alternating colors.",
+      "Aces go to the four foundation piles; build each foundation up to King by suit.",
+      "Any face-down card exposed by moving cards on top of it is flipped face-up.",
+      "Win by moving all 52 cards to the four foundation piles.",
+    ],
+    strategies: [
+      "Expose hidden cards in the tableau before drawing from the stock.",
+      "Move cards to foundations only when it doesn't block tableau moves you need.",
+      "Prefer moves that free the most face-down cards.",
+      "Keep tableau columns open for Kings whenever possible.",
+      "In three-card draw, plan multiple moves ahead before cycling through the stock.",
+    ],
+    tips: [
+      "Start by scanning all face-up cards and plan at least two moves ahead.",
+      "Don't rush to move cards to foundations — a card in the tableau can be more useful.",
+      "Use the undo feature during practice to learn from mistakes.",
+      "Only about 80% of Klondike deals are winnable — don't be hard on yourself.",
+    ],
+    tags: ["solo", "card-game", "relaxing", "classic"],
+    funFacts: [
+      "Microsoft included Solitaire in Windows 3.0 in 1990 to teach users how to use a mouse.",
+      "Americans spent a collective 100 million hours per year playing Solitaire in the early 2000s.",
+      "There are over 500 variants of solitaire card games worldwide.",
+    ],
+  },
+  {
+    id: "uno",
+    name: "Uno",
+    category: "card",
+    ageRange: "family",
+    difficulty: "beginner",
+    players: { min: 2, max: 10 },
+    duration: "15-30 min",
+    description:
+      "Uno is a fast-paced card game where players race to empty their hand by matching cards by color or number. Action cards — skips, reverses, draw twos, and wild cards — keep every turn unpredictable. It's a beloved family staple worldwide.",
+    image: "/games/uno.jpg",
+    emoji: "🎴",
+    rules: [
+      "Deal 7 cards to each player; the remainder forms the draw pile with one card turned face-up.",
+      "Match the top card by color, number, or symbol to play; otherwise draw a card.",
+      "Action cards: Skip (next player loses turn), Reverse (direction changes), Draw Two (next player draws 2).",
+      "Wild cards change the color; Wild Draw Four changes color and forces the next player to draw 4.",
+      "Shout 'UNO!' when you have one card left — failure to do so means drawing two penalty cards.",
+      "The first player to empty their hand wins the round.",
+    ],
+    strategies: [
+      "Save Wild and Wild Draw Four cards for critical moments, not casual plays.",
+      "Keep track of which colors opponents seem to lack to choose color changes wisely.",
+      "Stack action cards to create powerful multi-card combos when house rules allow.",
+      "Play defensively when you see an opponent near winning — use skips and draw cards.",
+      "Draw Two and Skip cards are powerful near the end; hold them until needed.",
+    ],
+    tips: [
+      "Always call 'UNO!' loudly and clearly before playing your second-to-last card.",
+      "Changing color to one you hold many of buys you more consistent plays.",
+      "In large games, team up informally against the leader to balance the game.",
+      "Establish house rules before playing — Uno has dozens of popular variants.",
+    ],
+    tags: ["family-friendly", "card-game", "quick", "casual"],
+    funFacts: [
+      "Uno was invented in 1971 by Merle Robbins, a barber from Reading, Ohio.",
+      "Over 150 million copies of Uno have been sold globally.",
+      "Mattel (Uno's publisher) once officially declared that stacking Draw Two cards is against the rules.",
+    ],
+  },
+  {
+    id: "exploding-kittens",
+    name: "Exploding Kittens",
+    category: "card",
+    ageRange: "family",
+    difficulty: "beginner",
+    players: { min: 2, max: 5 },
+    duration: "15-20 min",
+    description:
+      "Exploding Kittens is a highly strategic, kitty-powered version of Russian Roulette. Players draw cards until someone draws an Exploding Kitten — and loses. Action cards let you peek at the deck, skip turns, or steal from opponents.",
+    image: "/games/exploding-kittens.jpg",
+    emoji: "🐱",
+    rules: [
+      "Shuffle the deck with Exploding Kitten cards (one per player minus one) and deal 7 cards each, including a Defuse card.",
+      "On your turn play any number of action cards, then draw from the deck.",
+      "Drawing an Exploding Kitten eliminates you unless you play a Defuse card.",
+      "After defusing, secretly reinsert the Exploding Kitten anywhere in the deck.",
+      "Action cards: Nope (cancel others' actions), Attack (force next player to take two turns), Shuffle, Skip, See the Future, Favor (take a card).",
+      "Last player remaining wins.",
+    ],
+    strategies: [
+      "Hoard Defuse cards — they are your only guaranteed protection.",
+      "Use See the Future to plan and stack Exploding Kittens at the bottom when possible.",
+      "Nope cards are extremely powerful; save them for eliminating threats to yourself.",
+      "Attack cards force the next player to draw twice — use them to put pressure on leaders.",
+      "Use Skip and Attack cards to avoid drawing from a deck you know is dangerous.",
+    ],
+    tips: [
+      "Count remaining Exploding Kittens to assess risk before drawing.",
+      "Don't burn your Nope card on low-stakes plays — save it for game-changing moments.",
+      "When you Defuse, place the Exploding Kitten at the top of the deck to eliminate the player drawing next.",
+      "The first few rounds are relatively safe — the real danger increases as the deck shrinks.",
+    ],
+    tags: ["family-friendly", "card-game", "quick", "humor"],
+    funFacts: [
+      "Exploding Kittens became the most-backed Kickstarter game of all time in 2015, raising $8.7 million.",
+      "The game was designed with illustrations by The Oatmeal cartoonist Matthew Inman.",
+      "A NSFW (Not Safe for Work) edition was also funded as a stretch goal on the same Kickstarter campaign.",
+    ],
+  },
+  {
+    id: "catan",
+    name: "Settlers of Catan",
+    category: "board",
+    ageRange: "family",
+    difficulty: "intermediate",
+    players: { min: 3, max: 4 },
+    duration: "60-120 min",
+    description:
+      "Catan (formerly Settlers of Catan) is a resource-management and trading game where players build settlements on a randomly generated island. Collecting and trading lumber, brick, ore, grain, and wool fuels expansion. The first to 10 victory points wins.",
+    image: "/games/catan.jpg",
+    emoji: "🏝️",
+    rules: [
+      "The board is assembled from hexagonal tiles, each producing a different resource when the matching number is rolled.",
+      "Each turn, roll two dice; all players with settlements adjacent to that number collect the resource.",
+      "Spend resources to build roads, settlements, cities, or buy development cards.",
+      "You can trade resources with other players or at a 4:1 ratio with the bank.",
+      "The Robber is activated on a 7 roll or by a Knight card, blocking a hex and letting you steal.",
+      "First player to 10 victory points wins.",
+    ],
+    strategies: [
+      "Prioritize high-probability numbers (6 and 8) and diverse resource access in initial placement.",
+      "Secure port access early to improve your trading power.",
+      "Expand roads aggressively early to control territory and block opponents.",
+      "Largest Army (3+ knights) and Longest Road each award 2 bonus victory points.",
+      "Don't telegraph your point total — reveal your winning move only when you can do it in one turn.",
+    ],
+    tips: [
+      "Don't neglect ore and grain — cities (which double production) are the fastest path to victory.",
+      "Maintain positive relations with all players; being a target leads to losing the Robber repeatedly.",
+      "Keep your hand under 7 cards to avoid losing resources on a 7 roll.",
+      "Buy development cards when resources are plentiful — they are flexible point sources.",
+    ],
+    tags: ["strategy", "trading", "family-friendly", "competitive"],
+    funFacts: [
+      "Catan has sold over 45 million copies and is available in 40+ languages.",
+      "It was the first German-style board game to achieve mainstream popularity outside Germany.",
+      "Silicon Valley executives credit Catan for popularizing board game nights in the tech industry.",
+    ],
+  },
+  {
+    id: "risk",
+    name: "Risk",
+    category: "board",
+    ageRange: "adult",
+    difficulty: "intermediate",
+    players: { min: 2, max: 6 },
+    duration: "120-480 min",
+    description:
+      "Risk is a classic war-strategy board game of global domination. Players deploy armies across a world map, battle for territories with dice, and forge and break alliances. Achieving total world domination — or completing secret objectives — wins the game.",
+    image: "/games/risk.jpg",
+    emoji: "🌍",
+    rules: [
+      "Players take turns placing armies, then attacking adjacent territories by rolling dice against defenders.",
+      "Attacker rolls up to 3 dice; defender rolls up to 2; highest die values are compared and the loser removes an army.",
+      "Winning a battle lets you move armies into the captured territory.",
+      "Controlling all territories in a continent grants bonus armies each turn.",
+      "Cards earned by conquering territories can be turned in for extra armies in sets of three.",
+      "The player who controls all territories (or completes secret objectives in modern editions) wins.",
+    ],
+    strategies: [
+      "Secure a continent early for consistent bonus armies — Australia and South America are easiest.",
+      "Avoid spreading too thin; consolidated forces are stronger than scattered ones.",
+      "Attack only when you have numerical superiority to minimize losses.",
+      "Form temporary alliances with weaker players against the leader to balance the game.",
+      "Cash in Risk cards as soon as the trade-in bonus is high enough to be game-changing.",
+    ],
+    tips: [
+      "Fortify your borders before ending your turn — vulnerable territories invite attack.",
+      "Don't attack every turn just because you can; sometimes consolidating is smarter.",
+      "Target opponents with nearly complete continents before they secure them.",
+      "Be the kingmaker carefully — eliminating a player and taking their cards can make you the new target.",
+    ],
+    tags: ["strategy", "war", "adult", "competitive", "negotiation"],
+    funFacts: [
+      "Risk was invented by French film director Albert Lamorisse in 1957 and originally called 'La Conquête du Monde' (Conquest of the World).",
+      "The longest recorded game of Risk lasted over 2.5 years and involved four players.",
+      "Over 100 editions of Risk have been released, including Star Wars, Game of Thrones, and Lord of the Rings themes.",
+    ],
+  },
+  {
+    id: "rummy",
+    name: "Rummy",
+    category: "card",
+    ageRange: "family",
+    difficulty: "beginner",
+    players: { min: 2, max: 6 },
+    duration: "30-60 min",
+    description:
+      "Rummy is a group of matching-card games where the goal is to build melds — sets of three or four of a kind or runs of three or more consecutive cards in the same suit. The first player to meld all cards wins the round.",
+    image: "/games/rummy.jpg",
+    emoji: "🎰",
+    rules: [
+      "Deal 10 cards to each player (7 for 3+ players); remaining cards form the draw pile with one card face-up.",
+      "On your turn, draw the top card from the stock or the discard pile, then discard one card.",
+      "Form melds: sets (3–4 cards of the same rank) or runs (3+ consecutive cards of the same suit).",
+      "Lay off cards onto existing melds to reduce your hand.",
+      "Win by melding or laying off all your cards — called 'going out'.",
+      "Unmelded cards count as penalty points against each opponent.",
+    ],
+    strategies: [
+      "Draw from the discard pile only when you can immediately use the card in a meld.",
+      "Build flexible partial melds that can accept multiple cards.",
+      "Watch opponents' discards to infer what suits and ranks they are collecting.",
+      "Discard high-value cards early if you haven't formed melds with them — they're costly if caught.",
+      "Keep a mix of suits and ranks to maximize melding opportunities.",
+    ],
+    tips: [
+      "Sort your hand by suit and rank to spot meld opportunities faster.",
+      "Don't discard cards that opponents have shown interest in (drawn from discard).",
+      "Aim to form one complete meld before laying down — it's safer than partial plays.",
+      "In Gin Rummy, knock only when your deadwood is low enough to beat or tie the opponent.",
+    ],
+    tags: ["family-friendly", "card-game", "classic", "matching"],
+    funFacts: [
+      "Rummy is believed to have originated from the Mexican game Conquian around 1890.",
+      "Gin Rummy became America's most popular card game in the 1930s and 40s.",
+      "There are over 60 recognized rummy variants played worldwide.",
+    ],
+  },
+  {
+    id: "bridge",
+    name: "Bridge",
+    category: "card",
+    ageRange: "adult",
+    difficulty: "advanced",
+    players: { min: 4, max: 4 },
+    duration: "30-60 min",
+    description:
+      "Contract Bridge is considered the most intellectually demanding card game. Two partnerships bid to set a contract, then one partnership tries to win the stated number of tricks using a 52-card deck. Deep communication through bidding is central to success.",
+    image: "/games/bridge.jpg",
+    emoji: "🃏",
+    rules: [
+      "Four players in two partnerships sit opposite each other; 13 cards are dealt to each.",
+      "The auction begins; players bid the number of tricks they expect to win (above 6) and a trump suit.",
+      "The highest bid becomes the contract; the player who first bid the trump suit becomes the declarer.",
+      "The declarer's partner (dummy) lays all cards face-up; declarer plays both hands.",
+      "Players must follow suit if possible; the highest card of the led suit (or trump) wins the trick.",
+      "Making the contract scores positively; falling short scores penalties for the opponents.",
+    ],
+    strategies: [
+      "Learn standard bidding conventions (SAYC or Acol) for clear communication with your partner.",
+      "Count high-card points to evaluate hand strength: A=4, K=3, Q=2, J=1.",
+      "As declarer, count winners and losers before playing to the first trick.",
+      "In defense, lead the top of a sequence or the fourth-highest card of your longest suit.",
+      "Use signals (high-low) to communicate suit preferences with your partner while defending.",
+    ],
+    tips: [
+      "Take a beginner course — Bridge has a steep learning curve but is deeply rewarding.",
+      "Play online with BBO (Bridge Base Online) to find partners and learn at your own pace.",
+      "Study the bidding — communication is 50% of the game.",
+      "Focus on no-trump contracts first; they are easier to count and plan.",
+    ],
+    tags: ["card-game", "adult", "partnership", "competitive", "trick-taking"],
+    funFacts: [
+      "Bridge is played competitively in over 120 countries and recognized as a mind sport by the International Olympic Committee.",
+      "Bill Gates and Warren Buffett are avid Bridge players.",
+      "The origin of the name 'Bridge' is disputed — it may derive from the Russian game Biritch.",
+    ],
+  },
+  {
+    id: "go",
+    name: "Go",
+    category: "board",
+    ageRange: "all",
+    difficulty: "advanced",
+    players: { min: 2, max: 2 },
+    duration: "30-180 min",
+    description:
+      "Go is an ancient abstract strategy game originating in China over 2,500 years ago. Two players place black and white stones on a grid, competing to surround and capture territory. Despite simple rules, Go has more possible positions than atoms in the universe.",
+    image: "/games/go.jpg",
+    emoji: "⚫",
+    rules: [
+      "Players alternate placing stones on intersections of a 19×19 grid (smaller boards for beginners).",
+      "A stone or group of stones is captured when all adjacent empty intersections ('liberties') are occupied by the opponent.",
+      "Captured stones are removed and counted as prisoners at the end.",
+      "The ko rule prevents immediate recapture of a single stone to avoid infinite loops.",
+      "A player may pass their turn; two consecutive passes end the game.",
+      "At the end, score is counted as territory (empty intersections surrounded) plus prisoners; highest score wins.",
+    ],
+    strategies: [
+      "Play joseki (standard corner patterns) to start both sides on equal footing.",
+      "Balance between building territory and reducing the opponent's.",
+      "Leave weak groups behind only when absolutely necessary — supporting them diverts resources.",
+      "Count liberties carefully before launching an attack; ensure you don't endanger your own stones.",
+      "Think globally — a local battle may win the exchange but lose the game.",
+    ],
+    tips: [
+      "Start on a 9×9 or 13×13 board before graduating to the full 19×19.",
+      "Play on OGS (Online Go Server) or KGS to find games at your level.",
+      "Study life-and-death problems daily — knowing which groups are safe is fundamental.",
+      "Observe AI games on Sabaki or Leela Zero to see modern opening styles.",
+    ],
+    tags: ["strategy", "two-player", "classic", "competitive"],
+    funFacts: [
+      "In 2016, Google DeepMind's AlphaGo defeated world champion Lee Sedol 4–1, a watershed moment in AI history.",
+      "Go has been played for over 2,500 years, making it the oldest continually played board game.",
+      "The number of legal Go positions (2.08 × 10^170) vastly exceeds the number of atoms in the observable universe.",
+    ],
+  },
+  {
+    id: "bingo",
+    name: "Bingo",
+    category: "dice",
+    ageRange: "all",
+    difficulty: "beginner",
+    players: { min: 2, max: 100 },
+    duration: "10-30 min",
+    description:
+      "Bingo is a lottery-style number game where players mark off called numbers on pre-printed cards. The first player to complete a row, column, or diagonal shouts 'Bingo!' to win. It's a beloved social game at parties, schools, and charity events.",
+    image: "/games/bingo.jpg",
+    emoji: "🎱",
+    rules: [
+      "Each player receives one or more 5×5 Bingo cards with random numbers 1–75 (or 1–90 in British Bingo).",
+      "The center square is a free space in most variants.",
+      "A caller randomly draws numbers and announces them.",
+      "Players mark off matching numbers on their cards.",
+      "The first player to complete a winning pattern (row, column, diagonal, or full card) calls 'Bingo!'.",
+      "The caller verifies the winning card; a valid Bingo wins the prize.",
+    ],
+    strategies: [
+      "Play multiple cards to increase your probability of winning, but only as many as you can track.",
+      "In speed bingo, pre-sort cards by layout to find numbers faster.",
+      "In charity or casino bingo, pick cards with a spread of numbers across all zones.",
+      "Arrive early to pick the best seats or cards in venues where card selection matters.",
+    ],
+    tips: [
+      "Use a dauber or distinctive marker for fast, clear marking.",
+      "Stay alert — missing a called number can cost you a win.",
+      "In online bingo, use auto-daubing so you can focus on chat and bonuses.",
+      "Check pattern requirements before the game — different events use different winning patterns.",
+    ],
+    tags: ["casual", "social", "luck", "all-ages"],
+    funFacts: [
+      "Bingo evolved from an Italian lottery game called 'Il Gioco del Lotto d'Italia' played since 1530.",
+      "At the height of its US popularity in the 1950s, 10,000 games of Bingo were played weekly.",
+      "The word 'Bingo' was supposedly coined by toy salesman Edwin Lowe when an excited player accidentally yelled it instead of 'Beano'.",
+    ],
+  },
+];
+
+export function getGameById(id: string): Game | undefined {
+  return games.find((g) => g.id === id);
+}
+
+export function getGamesByCategory(category: GameCategory): Game[] {
+  return games.filter((g) => g.category === category);
+}
+
+export function getRelatedGames(game: Game, limit = 3): Game[] {
+  return games
+    .filter((g) => g.id !== game.id && g.category === game.category)
+    .slice(0, limit);
+}

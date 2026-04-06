@@ -1,0 +1,12 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Board Games 101",
+  "name_for_model": "board_games_101",
+  "description_for_human": "Find board game rules, strategies, and personalized recommendations.",
+  "description_for_model": "Use this plugin to get information about board games including rules, strategies, difficulty levels, and to get personalized game recommendations based on user preferences.",
+  "auth": { "type": "none" },
+  "api": { "type": "openapi", "url": "/api/openapi.json" },
+  "logo_url": "/favicon.ico",
+  "contact_email": "support@boardgames101.com",
+  "legal_info_url": "/about"
+}
