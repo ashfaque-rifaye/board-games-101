@@ -97,7 +97,6 @@ export default function GamesPage() {
             <option value="kids">Kids</option>
             <option value="family">Family</option>
             <option value="adult">Adult</option>
-            <option value="all">All</option>
           </select>
         </div>
 
